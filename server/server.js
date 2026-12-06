@@ -15,6 +15,7 @@ app.use(helmet());
 // Set CLIENT_URL in your Render environment to your Vercel app URL.
 const allowedOrigins = [
   'http://localhost:5173',
+  'https://vsmp-client-production.up.railway.app',
   process.env.CLIENT_URL,
 ].filter(Boolean);
 

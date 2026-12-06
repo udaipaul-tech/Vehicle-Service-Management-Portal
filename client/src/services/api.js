@@ -34,12 +34,13 @@ export const getStoredUser = () => {
 
 export const clearSession = () => setSession(null, null);
 
-// In production (Vercel), VITE_API_URL is set to the Render backend URL.
-// In development the Vite proxy rewrites /api → localhost:5000, so the
-// empty-string base URL works for both cases.
+// In production VITE_API_URL is set to the Railway backend URL.
+// Fallback ensures it still works even if the env var was missing at build time.
 const baseURL = import.meta.env.VITE_API_URL
   ? `${import.meta.env.VITE_API_URL}/api`
-  : '/api';
+  : (import.meta.env.PROD
+      ? 'https://vehicle-service-management-portal-production.up.railway.app/api'
+      : '/api');
 
 const api = axios.create({ baseURL });
 
