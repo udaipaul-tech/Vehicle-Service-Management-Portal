@@ -10,7 +10,24 @@ const app = express();
 
 // Security & parsing
 app.use(helmet());
-app.use(cors({ origin: true, credentials: true }));
+
+// Allow requests from the Vite dev server and the deployed Vercel frontend.
+// Set CLIENT_URL in your Render environment to your Vercel app URL.
+const allowedOrigins = [
+  'http://localhost:5173',
+  process.env.CLIENT_URL,
+].filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow requests with no origin (mobile apps, curl, Postman, etc.)
+      if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+      callback(new Error(`CORS: origin '${origin}' not allowed`));
+    },
+    credentials: true,
+  })
+);
 app.use(express.json({ limit: '2mb' }));
 if (process.env.NODE_ENV === 'development') app.use(morgan('dev'));
 

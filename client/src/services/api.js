@@ -34,7 +34,14 @@ export const getStoredUser = () => {
 
 export const clearSession = () => setSession(null, null);
 
-const api = axios.create({ baseURL: '/api' });
+// In production (Vercel), VITE_API_URL is set to the Render backend URL.
+// In development the Vite proxy rewrites /api → localhost:5000, so the
+// empty-string base URL works for both cases.
+const baseURL = import.meta.env.VITE_API_URL
+  ? `${import.meta.env.VITE_API_URL}/api`
+  : '/api';
+
+const api = axios.create({ baseURL });
 
 api.interceptors.request.use((config) => {
   const token = getToken();

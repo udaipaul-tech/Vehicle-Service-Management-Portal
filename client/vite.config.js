@@ -13,4 +13,8 @@ export default defineConfig({
       '/api': { target: 'http://localhost:5000', changeOrigin: true },
     },
   },
+  // Expose VITE_API_URL to the browser bundle
+  define: {
+    __API_URL__: JSON.stringify(process.env.VITE_API_URL || ''),
+  },
 });
