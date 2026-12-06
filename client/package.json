@@ -6,7 +6,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "serve dist -s -l $PORT"
   },
   "keywords": [],
   "author": "",
@@ -20,7 +21,8 @@
     "react-hook-form": "^7.86.0",
     "react-icons": "^5.7.0",
     "react-router-dom": "^7.18.2",
-    "recharts": "^3.10.1"
+    "recharts": "^3.10.1",
+    "serve": "^14.2.8"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
